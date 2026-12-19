@@ -1,0 +1,21 @@
+services:
+  gallery:
+    build: .
+    init: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    environment:
+      VAULT_ORIGIN: ${VAULT_ORIGIN:-http://127.0.0.1:3000}
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/login').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - vault:/data
+      - ./inbox:/inbox:ro
+volumes:
+  vault:

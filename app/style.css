@@ -1,0 +1,20 @@
+@import "tailwindcss" source(none);
+@source "./";
+:root { color-scheme: light dark; --paper: #f7f6f1; --ink: #202c29; --line: #cdd5cf; --muted: #54635d; }
+@media (prefers-color-scheme: dark) { :root { --paper: #19211e; --ink: #ebeee6; --line: #44524b; --muted: #bac6bb; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Inter", system-ui, sans-serif; }
+header { border-bottom: 1px solid var(--line); padding: 1.15rem clamp(1.25rem,5vw,5rem); }
+.brand { font-weight: 720; letter-spacing: -.045em; font-size: 1.35rem; }
+main { max-width: 90rem; margin: auto; padding: 3rem clamp(1.25rem,5vw,5rem); }
+.heading, figcaption, nav { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.heading { margin: 1rem 0 2.5rem; border-bottom: 1px solid var(--line); padding-bottom: 1rem; }
+h1, h2 { font-family: "Spectral", Georgia, serif; }
+h1 { font-size: clamp(2.4rem,5vw,4.5rem); letter-spacing: -.05em; }
+h2 { font-size: 1.8rem; margin-bottom: .5rem; }
+.heading p, small { color: var(--muted); white-space: nowrap; }
+.empty { padding: clamp(1rem,5vw,4rem); border: 1px dashed var(--line); }
+figure img { width: 100%; aspect-ratio: 4/3; object-fit: contain; background: color-mix(in srgb,var(--ink) 6%,var(--paper)); }
+figcaption { padding: .8rem 0; }
+strong { overflow-wrap: anywhere; }
+nav { margin-top: 2rem; justify-content: center; }
+a { text-decoration: underline; }
